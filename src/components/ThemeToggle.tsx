@@ -1,20 +1,12 @@
-import { useEffect, useState } from "react";
 import { FaSun, FaMoon } from "react-icons/fa";
+import { useTheme } from "../theme/theme-context";
 
 function ThemeToggle() {
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    return saved ? saved === "dark" : true;
-  });
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  }, [isDark]);
+  const { isDark, toggle } = useTheme();
 
   return (
     <button
-      onClick={() => setIsDark(!isDark)}
+      onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className="rounded-lg border border-edge p-2.5 text-muted hover:text-main"
     >
