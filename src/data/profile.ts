@@ -12,7 +12,7 @@ export const profile = {
   telegram: "https://t.me/whitney18",
   telegramHandle: "t.me/whitney18",
 
-  formspreeId: "https://formspree.io/f/mkjrlgzv",
+  formspreeId: "mkjrlgzv",
 };
 
 
