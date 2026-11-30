@@ -1,33 +1,19 @@
-import { FaHtml5, FaCss3Alt } from "react-icons/fa";
-import {
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiTailwindcss,
-  SiGit,
-} from "react-icons/si";
+import { allSkills } from "../data/skills";
 
-const skills = [
-  { name: "HTML", icon: FaHtml5 },
-  { name: "CSS", icon: FaCss3Alt },
-  { name: "JavaScript", icon: SiJavascript },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "React", icon: SiReact },
-  { name: "Tailwind", icon: SiTailwindcss },
-  { name: "Git", icon: SiGit },
-];
 function Skills() {
+  // The list is repeated so the scrolling row loops without a gap.
+  const looped = [...allSkills, ...allSkills];
 
-  const allSkills = [...skills, ...skills];
   return (
-    <div className="overflow-hidden border-y border-zinc-800 py-6">
+    <div className="overflow-hidden border-y border-line py-6">
       <div className="marquee-track flex w-max">
-        {allSkills.map((skill, index) => (
+        {looped.map((skill, index) => (
           <div
             key={index}
-            className="mr-12 flex items-center gap-3 text-lg text-zinc-400"
+            aria-hidden={index >= allSkills.length}
+            className="mr-12 flex items-center gap-3 text-lg text-muted"
           >
-            <skill.icon className="text-2xl text-teal-400" />
+            <skill.icon className="text-2xl text-accent" />
             <span>{skill.name}</span>
           </div>
         ))}
