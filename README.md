@@ -1,30 +1,35 @@
-# My Portfolio
+# Ahlam Nuru - Portfolio
 
-This is my personal portfolio website. I built it for my bootcamp to practice React Router, and it is also the place where I show my projects to people.
+My personal portfolio. It started as a bootcamp project to practice React Router and is now growing into a full-stack site.
 
-Live site: https://your-site.vercel.app
+Live site: https://portifolio-qk3s.vercel.app
 
-## What it is
+## Stack
 
-The site has four pages: home, about, projects and contact. The home page shows who I am, my tools in a moving row, and three of my best projects. The about page tells a little about me and shows my learning path. The projects page shows all my projects, and you can click a tool like React or Tailwind to see only the projects that use it. Every project also has its own page with more details and a link to the code. The contact form sends a message straight to my email. There is also a button to switch between night and light mode.
+React, TypeScript, Vite, Tailwind CSS v4, React Router, react-icons. Contact form: Formspree.
+Coming next: a Node.js + Express API with a database for the visitor counter and project likes.
 
-## What I used
+## Features
 
-I used React with TypeScript, Vite, Tailwind CSS and React Router. The icons are from react-icons, and the contact form uses Formspree.
+- Home, About, Projects, project detail pages, Contact and a 404 page
+- Projects filter that lives in the URL (`/projects?tech=React`), so it can be shared
+- Command palette: press `Ctrl K` (or `Cmd K`) to jump to any page or project
+- Dark and light mode, saved in the browser
 
-## What I practiced
+## How to update it later
 
-The main goal was React Router, so I used a shared layout with an Outlet so the menu stays the same on every page. I made a dynamic route like /projects/:id and read the id with useParams to find the right project. For the filter I used useSearchParams, so the selected tool is saved in the address and you can share the link. I also made a 404 page for wrong addresses.
+Everything you edit often lives in `src/data/`:
 
-## How to run it
+- `profile.ts` - name, intro, links, email, Formspree id, learning path
+- `skills.ts` - add a skill with one line and set its level (Comfortable, Learning, Basics)
+- `projects.ts` - add a project object; set `featured: true` to show it on the home page.
+  Optional: `liveUrl` and `highlights` for the detail page.
+  Put its screenshot in `public/images/` and use the path `/images/name.webp`.
+
+## Run it
 
 ```bash
 pnpm install
 pnpm dev
+pnpm build
 ```
-
-Then open the link that shows in the terminal.
-
-## What I want to add later
-
-I want to add more project screenshots, write more about each project, and maybe add a small blog.
