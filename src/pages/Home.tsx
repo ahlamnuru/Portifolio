@@ -2,12 +2,9 @@ import { Link } from "react-router-dom";
 import Skills from "../components/Skills";
 import ProjectCard from "../components/ProjectCard";
 import { projects } from "../data/projects";
+import { profile } from "../data/profile";
 
-const featured = projects.filter((project) =>
-  ["rest-countries", "multi-step-form", "product-list-with-cart"].includes(
-    project.id
-  )
-);
+const featured = projects.filter((project) => project.featured);
 
 function Home() {
   return (
@@ -15,18 +12,18 @@ function Home() {
       <section className="flex flex-wrap items-center justify-between gap-12 py-10">
         <div className="flex max-w-3xl flex-1 basis-96 flex-col gap-6">
           <p className="text-sm font-medium tracking-widest text-accent">
-            FULL-STACK DEVELOPER IN TRAINING
+            {profile.role.toUpperCase()}
           </p>
           <h1 className="text-5xl font-bold leading-tight md:text-6xl">
-            Hi, I am Ahlam Nuru. I build clean web apps with React.
+            {profile.headline}
           </h1>
           <p className="text-lg text-muted">
-            I turn ideas into simple, easy-to-use websites. Based in Ethiopia.
+            {profile.intro}
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
               to="/projects"
-              className="rounded-lg bg-teal-400 px-7 py-3 font-medium text-zinc-950"
+              className="rounded-lg bg-accent px-7 py-3 font-medium text-page"
             >
               View projects
             </Link>
@@ -49,7 +46,7 @@ function Home() {
             <span className="text-accent">const</span> developer = {"{"}
           </p>
           <p className="ml-6 text-muted">name: "Ahlam Nuru",</p>
-          <p className="ml-6 text-muted">stack: ["React", "TypeScript","JS"],</p>
+          <p className="ml-6 text-muted">stack: ["React", "Node.js", "PostgreSQL"],</p>
           <p className="ml-6 text-muted">learning: "every day",</p>
           <p className="ml-6 text-muted">available: true,</p>
           <p>{"};"}</p>
