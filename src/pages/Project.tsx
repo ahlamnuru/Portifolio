@@ -1,8 +1,6 @@
 import { useSearchParams } from "react-router-dom";
-import { projects } from "../data/projects";
+import { projects, filterTech } from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
-
-const allTech = ["React", "TypeScript", "Tailwind", "JS", "Html", "API"];
 
 function Projects() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -13,43 +11,47 @@ function Projects() {
     ? projects.filter((project) => project.tech.includes(selectedTech))
     : projects;
 
+  const base = "rounded-full px-5 py-2 transition-colors";
+  const on = "bg-accent text-page";
+  const off = "border border-edge text-muted hover:text-main";
+
   return (
     <div>
       <h1 className="text-5xl font-bold">Projects</h1>
-      <p className="mt-3 text-lg text-zinc-400">
+      <p className="mt-3 text-lg text-muted">
         Click a tool to see only the projects that use it.
       </p>
 
       <div className="mb-8 mt-6 flex flex-wrap gap-3">
         <button
           onClick={() => setSearchParams({})}
-          className={`rounded-full px-5 py-2 ${
-            !selectedTech ? "bg-teal-400 text-zinc-950" : "border border-zinc-700"
-          }`}
+          aria-pressed={!selectedTech}
+          className={`${base} ${!selectedTech ? on : off}`}
         >
           All
         </button>
 
-        {allTech.map((item) => (
+        {filterTech.map((item) => (
           <button
             key={item}
             onClick={() => setSearchParams({ tech: item })}
-            className={`rounded-full px-5 py-2 ${
-              selectedTech === item
-                ? "bg-teal-400 text-zinc-950"
-                : "border border-zinc-700"
-            }`}
+            aria-pressed={selectedTech === item}
+            className={`${base} ${selectedTech === item ? on : off}`}
           >
             {item}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {shownProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      {shownProjects.length === 0 ? (
+        <p className="text-muted">No projects use this tool yet.</p>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {shownProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
