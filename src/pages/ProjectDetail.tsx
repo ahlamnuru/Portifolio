@@ -9,7 +9,7 @@ function ProjectDetail() {
     return (
       <div>
         <h1 className="text-3xl font-bold">Project not found</h1>
-        <Link to="/projects" className="mt-4 inline-block text-teal-400">
+        <Link to="/projects" className="mt-4 inline-block text-accent">
           ← Back to projects
         </Link>
       </div>
@@ -18,41 +18,58 @@ function ProjectDetail() {
 
   return (
     <div>
-      <Link to="/projects" className="text-zinc-400 hover:text-white">
+      <Link to="/projects" className="text-muted hover:text-main">
         ← Back to projects
       </Link>
 
       <h1 className="mt-6 text-5xl font-bold">{project.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-zinc-400">
-        {project.description}
-      </p>
+      <p className="mt-4 max-w-2xl text-lg text-muted">{project.description}</p>
 
       {project.image ? (
         <img
           src={project.image}
-          alt={project.title}
-          className="mt-8 w-full rounded-2xl border border-zinc-800"
+          alt={`Screenshot of ${project.title}`}
+          className="mt-8 w-full max-w-4xl rounded-2xl border border-line"
         />
       ) : (
-        <div className="mt-8 h-64 w-full rounded-2xl bg-zinc-800" />
+        <div className="mt-8 h-64 w-full rounded-2xl bg-line" />
       )}
 
       <div className="mt-6 flex flex-wrap gap-2">
         {project.tech.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-zinc-700 px-3 py-1 text-sm text-teal-400"
+            className="rounded-full border border-edge px-3 py-1 text-sm text-accent"
           >
             {item}
           </span>
         ))}
       </div>
 
+      {project.highlights && project.highlights.length > 0 && (
+        <ul className="mt-8 max-w-2xl list-disc space-y-2 pl-5 text-muted">
+          {project.highlights.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="mr-4 mt-8 inline-block rounded-lg border border-edge px-6 py-3 font-medium hover:text-accent"
+        >
+          Open live app
+        </a>
+      )}
+
       <a
         href={project.codeurl}
         target="_blank"
         rel="noreferrer"
-        className="mt-8 inline-block rounded-lg bg-teal-400 px-6 py-3 font-medium text-zinc-950"
+        className="mt-8 inline-block rounded-lg bg-accent px-6 py-3 font-medium text-page"
       >
         View code on GitHub
       </a>
