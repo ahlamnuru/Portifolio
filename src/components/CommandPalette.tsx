@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { projects } from "../data/projects";
 import { profile } from "../data/profile";
 import { useTheme } from "../theme/theme-context";
 import { OPEN_PALETTE_EVENT } from "../lib/events";
+import { scrollToSection } from "../lib/scroll";
 
 type Item = { id: string; label: string; group: string; run: () => void };
 
-function CommandPalette() {
-  const navigate = useNavigate();
+function CommandPalette({ onOpenProject }: { onOpenProject: (id: string) => void }) {
   const { toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -41,17 +40,18 @@ function CommandPalette() {
   }, []);
 
   const items = useMemo<Item[]>(() => {
-    const go = (path: string) => () => navigate(path);
+    const goTo = (id: string) => () => scrollToSection(id);
     const list: Item[] = [
-      { id: "home", label: "Home", group: "Pages", run: go("/") },
-      { id: "about", label: "About", group: "Pages", run: go("/about") },
-      { id: "projects", label: "Projects", group: "Pages", run: go("/projects") },
-      { id: "contact", label: "Contact", group: "Pages", run: go("/contact") },
+      { id: "home", label: "Home", group: "Sections", run: goTo("top") },
+      { id: "projects", label: "Projects", group: "Sections", run: goTo("projects") },
+      { id: "skills", label: "Skills", group: "Sections", run: goTo("skills") },
+      { id: "about", label: "About", group: "Sections", run: goTo("about") },
+      { id: "contact", label: "Contact", group: "Sections", run: goTo("contact") },
       ...projects.map((p) => ({
         id: `project-${p.id}`,
         label: p.title,
         group: "Projects",
-        run: go(`/projects/${p.id}`),
+        run: () => onOpenProject(p.id),
       })),
       { id: "theme", label: "Toggle dark / light mode", group: "Actions", run: toggle },
       {
@@ -76,7 +76,7 @@ function CommandPalette() {
       });
     }
     return list;
-  }, [navigate, toggle]);
+  }, [onOpenProject, toggle]);
 
   const filtered = items.filter((i) =>
     i.label.toLowerCase().includes(query.trim().toLowerCase())
@@ -127,8 +127,8 @@ function CommandPalette() {
             setActive(0);
           }}
           onKeyDown={onInputKey}
-          placeholder="Type a page, project or action..."
-          aria-label="Search pages, projects and actions"
+          placeholder="Type a section, project or action..."
+          aria-label="Search sections, projects and actions"
           className="w-full border-b border-line bg-transparent px-4 py-3 text-main outline-none placeholder:text-muted"
         />
         <ul role="listbox" className="max-h-72 overflow-y-auto p-2">
