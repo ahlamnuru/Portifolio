@@ -13,7 +13,7 @@ function Hero() {
     <section id="top" className="relative overflow-hidden">
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]"
+        className="pointer-events-none absolute -top-32 left-1/2 h-96 w-160 -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]"
         aria-hidden="true"
       />
       <div
