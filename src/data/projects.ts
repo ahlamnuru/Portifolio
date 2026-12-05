@@ -179,9 +179,15 @@ export const projects: Project[] = [
     id: "GYM Management System",
     featured: true,
     title: "Gym Management",
-    description:
-      "A gym management systme that track every action on the gym",
-    tech: ["Node.js", "Express", "Mongodb", "node-cron", "Passport.js","Nodemailer"],
+    description: "A gym management systme that track every action on the gym",
+    tech: [
+      "Node.js",
+      "Express",
+      "Mongodb",
+      "node-cron",
+      "Passport.js",
+      "Nodemailer",
+    ],
     codeurl: "https://github.com/abuki-dev/GHM.git",
     image: "/images/Gym-Membership-API-Dashboard",
   },
@@ -196,4 +202,8 @@ export const filterTech = [
   "API",
   "Node.js",
   "Express",
+  "Mongodb",
+  "node-cron",
+  "Passport.js",
+  "Nodemailer",
 ];
