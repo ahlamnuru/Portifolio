@@ -183,7 +183,7 @@ export const projects: Project[] = [
       "A gym management systme that track every action on the gym",
     tech: ["Node.js", "Express", "Mongodb", "node-cron", "Passport.js","Nodemailer"],
     codeurl: "https://github.com/abuki-dev/GHM.git",
-    image: "/images/Gym Membership API Dashboard",
+    image: "/images/Gym-Membership-API-Dashboard",
   },
 ];
 // Tools shown as filter buttons on the Projects page.
