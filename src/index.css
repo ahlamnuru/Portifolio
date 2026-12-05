@@ -8,6 +8,7 @@
   --main: #18181b;
   --muted: #52525b;
   --accent: #0f766e;
+  --accent-2: #0369a1;
 }
 
 .dark {
@@ -18,6 +19,7 @@
   --main: #fafafa;
   --muted: #a1a1aa;
   --accent: #2dd4bf;
+  --accent-2: #38bdf8;
 }
 
 @theme inline {
@@ -28,6 +30,7 @@
   --color-main: var(--main);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
 }
 
 @keyframes scroll {
@@ -47,6 +50,58 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
+    animation: none;
+  }
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-pop {
+  animation: pop-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.modal-backdrop {
+  animation: fade-in 0.25s ease both;
+}
+
+.hero-grid {
+  background-image: radial-gradient(var(--edge) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-pop,
+  .modal-backdrop {
     animation: none;
   }
 }
