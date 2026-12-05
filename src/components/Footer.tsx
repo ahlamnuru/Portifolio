@@ -1,4 +1,5 @@
 import { profile } from "../data/profile";
+import VisitorCount from "./VisitorCount";
 
 function Footer() {
   return (
@@ -7,7 +8,8 @@ function Footer() {
         <span>
           © {new Date().getFullYear()} {profile.name}. Built with React, TypeScript and Tailwind.
         </span>
-        <span className="flex gap-4">
+        <span className="flex flex-wrap items-center gap-5">
+          <VisitorCount />
           <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-accent">
             GitHub
           </a>
